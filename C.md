@@ -55,6 +55,10 @@ if (x > y)
 {
    // do something
 }
+else if (x < y)
+{
+   // do something else
+}
 else 
 {
    // do something else

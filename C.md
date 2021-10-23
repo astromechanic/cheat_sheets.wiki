@@ -11,3 +11,9 @@ int main(void)
 }
 // this is a comment
 ```
+
+Compile and run some simple stuff: compile the file using this command and click on the binary file
+```
+gcc -o hello hello.c
+```
+

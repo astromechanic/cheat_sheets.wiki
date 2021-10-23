@@ -65,3 +65,21 @@ else
 }
 
 ```
+
+Functions
+```
+void meow(void); // prototype - in order that compile knows that there is a function meow()
+
+int main(void)
+{
+    meow(3);
+}
+
+void meow(int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+       printf("meow");
+    }
+}
+```

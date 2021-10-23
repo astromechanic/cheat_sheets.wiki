@@ -49,3 +49,15 @@ int main(void)
     printf("%f\n", z);
 }
 ```
+
+```
+if (x > y) 
+{
+   // do something
+}
+else 
+{
+   // do something else
+}
+
+```

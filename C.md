@@ -34,3 +34,18 @@ int main(void)
     printf("%i\n", x + y);
 }
 ```
+
+Divide two numbers
+```
+#include<cs50.h>
+#include<stdio.h>
+
+int main(void)
+{
+    int x = get_int("x: ");
+    int y = get_int("y: ");
+
+    float z = (float) x / (float) y; // casting = convert int x into float
+    printf("%f\n", z);
+}
+```

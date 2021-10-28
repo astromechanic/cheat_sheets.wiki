@@ -91,3 +91,11 @@ void meow(int n)
     }
 }
 ```
+
+Arrays
+```
+int scores[3];
+scores[0] = 72;
+scores[1] = 43;
+scores[2] = 34;
+```

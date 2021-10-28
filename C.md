@@ -1,6 +1,7 @@
 File extension .c
 
 Cloud IDE from CS50 https://ide.cs50.io/
+У меня в облаке на CS50 лежит пара программ на С.
 
 Source code .c
 To run a program, you need to compile the source code into binary.

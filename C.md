@@ -26,7 +26,10 @@ We can also use another one, called clang. It looks like this:
 ```
 clang -o hello hello.c
 ```
-
+When using a header is not enough to tell the computer how to execute/understand where the functions from the library come from (= it's not enough to include the header), then use -l + name of the library:
+```
+clang -o hello hello.c -lcs50
+```
 Get two numbers from the user and add them
 ```
 #include<cs50.h>

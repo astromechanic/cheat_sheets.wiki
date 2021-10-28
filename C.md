@@ -21,6 +21,11 @@ Compile and run some simple stuff
 gcc -o hello hello.c
 ./hello
 ```
+gcc is a compiler collection. 
+We can also use another one, called clang. It looks like this:
+```
+clang -o hello hello.c
+```
 
 Get two numbers from the user and add them
 ```

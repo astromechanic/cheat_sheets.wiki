@@ -95,8 +95,9 @@ void meow(int n)
 
 Arrays
 ```
-int scores[3];
+int scores[3]; // declaring an array you need to specify type and length
 scores[0] = 72;
 scores[1] = 43;
 scores[2] = 34;
+double balance[5] = {1000.0, 2.0, 3.4, 7.0, 50.0}; // init an array
 ```

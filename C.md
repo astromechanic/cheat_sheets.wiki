@@ -104,3 +104,9 @@ double balance[5] = {1000.0, 2.0, 3.4, 7.0, 50.0}; // init an array
 
 Use single '' for separate chars: char c = 'H';
 Use double "" for everything else: string s = "Hi";
+
+```
+
+#include<string.h>
+strlen(string) // get length of string
+```

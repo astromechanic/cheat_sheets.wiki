@@ -21,3 +21,7 @@ function fetchJSONFile(path, callback) {
     httpRequest.send(); 
 }
 ```
+
+Convert letter to number: `String.charCodeAt()`
+Method returns the Unicode of the character at a specified index (position) in a string.
+`'a'.charCodeAt(0)` returns 97

@@ -34,4 +34,14 @@ Get input from user: `process.argv`
 node app.js add --title="First note" --body="Hello there! This is my first note"
 ```
 Есть npm пакет, который парсит инпут: `npm install yargs`
- 
+Add command:
+```
+yargs.command({
+    command: 'remove',
+    describe: 'Delete a note',
+    handler: function() {
+        console.log('Deleting a note');
+    }
+});
+yargs.parse();
+```

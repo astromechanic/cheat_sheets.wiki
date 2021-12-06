@@ -27,9 +27,11 @@ npm init // create package.json
 npm install validator // install validator package
 ```
 
-Get input from user: process.argv
+Get input from user: `process.argv`
 Это массив, нулевой элемент которого - путь, где установлен node, первый - путь, где лежит наш код, 2+ - строки, разделенные по пробелу, которые ввел юзер
 Хороший пример, как сделать команду для приложения:
 ```
 node app.js add --title="First note" --body="Hello there! This is my first note"
 ```
+Есть npm пакет, который парсит инпут: `npm install yargs`
+ 

@@ -26,3 +26,6 @@ Work with npm
 npm init // create package.json
 npm install validator // install validator package
 ```
+
+Get input from user: process.argv
+Это массив, нулевой элемент которого - путь, где установлен node, первый - путь, где лежит наш код, 2+ - строки, разделенные по пробелу, которые ввел юзер

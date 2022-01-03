@@ -25,3 +25,9 @@ function fetchJSONFile(path, callback) {
 Convert letter to number: `String.charCodeAt()`
 Method returns the Unicode of the character at a specified index (position) in a string.
 `'a'.charCodeAt(0)` returns 97
+
+Copy elements of one array into another using spread operator. The arr2 remains unchanged when arr1 is changed.
+```
+let arr1 = [1, 2, 3];
+let arr2 = [...arr1];
+```

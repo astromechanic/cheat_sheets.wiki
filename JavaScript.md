@@ -161,3 +161,118 @@ The variables we get when destructuring an object is not a reference!
 text.author = "Pushkin";
 console.log(author); // me
 ```
+
+# Promises
+```
+function checkIsSuccess(data) {
+    return new Promise(function(resolve, reject){
+        if (data == "Success") {
+            return resolve('Success');
+        } else {
+            return reject('Unsuccess');
+        }
+    });
+}
+checkIsSuccess('Success').then(function(result){
+    console.log(result);
+}).catch(function(error){
+    console.error(error);
+});
+```
+
+Service call - fetch
+A service call is always an async promise call.
+
+then() always returns a promise
+```
+fetch('https://api.github.com/users/karkranikhil').then(function(result){
+    // the result that we get is also a promise
+    // let's get the response!
+    return result.json(); 
+}).then(function(response){
+    console.log(response);
+});
+```
+
+# Import and export
+Допустим, у нас есть два файла: app.js и utils.js.
+Мы хотим импортировать методы из utils.js в app.js.
+Как устроен файл utils.js:
+```
+function add(a, b) {
+    return a + b;
+}
+
+function minus(a, b) {
+    return a - b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+export {add, minus, multiply}
+```
+В тег <script> в html надо добавить type='module':
+```
+<script type='module' src='app.js'></script>
+```
+В app.js импортируем модуль:
+```
+import * as Utils from './utils.js'
+```
+Использование:
+```
+Utils.add(1,3));
+Utils.minus(10,3));
+```
+
+# Working with DOM
+querySelectorAll() - returns a NodeList! not an array!
+Array.from(allElements) - convert nodelist to array
+
+Instead of document, we write this.template in LWC
+
+# Events
+```
+document.getElementById('register').addEventListener('mouseover', handler);
+function handler() {
+    console.log('Register');
+}
+
+function removeHandler() {
+    document.getElementById('register').removeEventListener('mouseover', handler);
+}
+```
+
+Event bubbling and Event capturing
+bubbling - from bottom to top
+
+# Custom events
+
+
+# Arrow functions
+```
+const hello = () => console.log('Hello');
+hello();
+
+const add = (a, b) => {
+    return a + b;
+}
+```
+Arrow functions solves the problem of pointing at this
+```
+let user = {
+    firstName: 'Ann',
+    lastName: 'James',
+    getFullName: function() {
+        console.log(this.firstName);
+        const fullName = () => {
+            arrow function know what _this_ is
+            console.log(`Full name is ${this.firstName} ${this.lastName}`);
+        }
+        fullName();
+    }
+}
+user.getFullName();
+```

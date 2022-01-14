@@ -17,3 +17,18 @@ select fields(all) from OrderItem limit 200
 select Name, Phone from Account where (Name='Acme' and NumberOfEmployees>50)
 select Name from Account where Name like 'Acme%' 
 ```
+
+## Collections
+#### List:
+- ordered
+- every element has an index
+- any data type
+
+#### Set:
+- unordered
+- no duplicates
+- any data
+
+#### Map:
+- key-value pairs
+- keys are unique

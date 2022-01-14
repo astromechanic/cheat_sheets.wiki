@@ -1,4 +1,4 @@
-Inline SOQL: Insect an account using anonymous Apex: 
+Inline SOQL: Insert an account using anonymous Apex: 
 ```
 
 Account acct = new Account(

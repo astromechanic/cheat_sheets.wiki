@@ -23,6 +23,12 @@ select Name from Account where Name like 'Acme%'
 - ordered
 - every element has an index
 - any data type
+- can contain duplicates
+```
+List<Integer> listOfNumbers = new List<Integer>();
+listOfNumbers.add(1);
+listOfNumbers.add(2);
+```
 
 #### Set:
 - unordered
@@ -32,3 +38,24 @@ select Name from Account where Name like 'Acme%'
 #### Map:
 - key-value pairs
 - keys are unique
+```
+Map<Integer, String> mapOfStrings = new Map<Integer, String>();
+mapOfStrings.put(1, 'cat');
+mapOfStrings.put(2, 'dog');
+mapOfStrings.put(3, 'fish');
+```
+
+Random useful things: 
+```
+Datetime currentDateTime = Datetime.now();
+```
+```
+switch on expression{
+   when value1 {
+      ...
+   }
+   when value2 {
+      ...
+   }
+}
+```

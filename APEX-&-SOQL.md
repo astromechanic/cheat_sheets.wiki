@@ -67,3 +67,28 @@ public static void changePrice(..) {
    ...
 }
 ```
+### Apex Triggers
+Apex Triggers are active by default when created.
+
+Syntax:
+```
+trigger TriggerName on ObjectName (trigger_events) {
+
+}
+```
+
+Events:
+
+- before insert
+
+- before update
+
+- before delete
+
+- after insert
+
+- after update
+
+- after delete
+
+- after undelete

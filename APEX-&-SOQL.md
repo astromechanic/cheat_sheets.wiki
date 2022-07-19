@@ -68,6 +68,8 @@ public static void changePrice(..) {
 }
 ```
 ### Apex Triggers
+https://trailhead.salesforce.com/content/learn/modules/apex_triggers/apex_triggers_intro?trailmix_creator_id=violettaivanova&trailmix_slug=b-2-b-lightning-developer
+
 Apex Triggers are active by default when created.
 
 Syntax:
@@ -92,3 +94,19 @@ Events:
 - after delete
 
 - after undelete
+
+**Before triggers** are used to update or validate record values before they’re saved to the database.
+
+**After triggers** are used to access field values that are set by the system (such as a record's Id or LastModifiedDate field), and to affect changes **in other records**. **The records that fire** the after trigger are **read-only**.
+
+Context Variables
+Trigger.New - all records that were inserted in insert or update triggers.
+Trigger.Old - old versions of sObjects before they were updated in update triggers, or a list of deleted sObjects in delete triggers.
+
+Boolean context variables:
+Trigger.isInsert
+Trigger.isBefore
+Trigger.isAfter
+Trigger.isDelete
+Trigger.isUpdate
+Trigger.isUndelete

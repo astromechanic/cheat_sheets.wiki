@@ -105,8 +105,16 @@ Trigger.Old - old versions of sObjects before they were updated in update trigge
 
 Boolean context variables:
 Trigger.isInsert
+
 Trigger.isBefore
+
 Trigger.isAfter
+
 Trigger.isDelete
+
 Trigger.isUpdate
+
 Trigger.isUndelete
+
+## Call external web service out of trigger
+Use the class marked with @future(callout=true) annotation

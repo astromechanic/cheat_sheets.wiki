@@ -119,7 +119,11 @@ Trigger.isUndelete
 ## Call external web service out of trigger
 Use the class marked with @future(callout=true) annotation
 
-## Query limits
+## Limits
 100 SOQL queries for synchronous Apex
 
 200 SOQL queries for asynchronous Apex.
+
+200 records a a time - executed by trigger
+
+150 DML calls in one transaction

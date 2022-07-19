@@ -59,3 +59,11 @@ switch on expression{
    }
 }
 ```
+
+Use @InvocableMethod annotation with a label attribute to allow tools like Process Builder to execute the method.
+```
+@InvocableMethod(label='Change Price')
+public static void changePrice(..) {
+   ...
+}
+```

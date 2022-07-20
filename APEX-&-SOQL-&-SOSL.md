@@ -127,3 +127,6 @@ Use the class marked with @future(callout=true) annotation
 200 records a a time - executed by trigger
 
 150 DML calls in one transaction
+
+## SOSL
+FIND {SFDC} IN ALL FIELDS RETURNING Account(Name), Contact(FirstName,LastName,Department)

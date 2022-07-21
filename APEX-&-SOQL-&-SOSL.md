@@ -128,5 +128,7 @@ Use the class marked with @future(callout=true) annotation
 
 150 DML calls in one transaction
 
+50 million records in Database.QueryLocator
+
 ## SOSL
 FIND {SFDC} IN ALL FIELDS RETURNING Account(Name), Contact(FirstName,LastName,Department)

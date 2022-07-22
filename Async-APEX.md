@@ -8,9 +8,10 @@ public class SomeClass {
 }
 ```
 
-Future apex is always static and always returns void.
+Future apex is always `static` and always returns `void`.
 They get only primitive data types as parameter. No objects!
 Test future methods using more than 200 records to test scalability.
+Use `Test.startTest()` and `Test.stopTest()` to wrap any async apex methods in unit tests.
 
 ## Batch Apex
 ```
@@ -42,3 +43,31 @@ public class SomeClass implements Queueable {
     }
 }
 ```
+Common scenario for the queueable apex: take a set of sObject records, make a callout to an external REST endpoint or perform some calculations and then update them in the database asynchronously. 
+Execute queueable apex:
+```
+UpdateParentAccount updateJob = new UpdateParentAccount(accounts, parentId);
+// enqueue the job for processing
+ID jobID = System.enqueueJob(updateJob);
+```
+Chaining jobs: 
+```
+public class FirstJob implements Queueable {
+    public void execute(QueueableContext context) {
+        // Awesome processing logic here
+        // Chain this job to next job by submitting the next job
+        System.enqueueJob(new SecondJob());
+    }
+}
+```
+
+A queueable job can have only one child. But there is no limit to the depth of chaining but for Developer orgs and Trials it's 5 (1 parent job + 4 chain jobs).
+
+You can't chain jobs in unit tests.
+
+
+## Limits
+
+50 jobs to the queue with System.enqueueJob in a single transaction.
+
+

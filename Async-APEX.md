@@ -79,6 +79,8 @@ SchedulableContext returns a CronTrigger.
 How to start?
 `String id = System.schedule('any name of the job', CRON_EXP, new SomeClass());`
 
+Note: scheduled apex job runs at SYNCHRONOUS governor limits!
+
 ## Limits
 
 50 jobs to the queue with System.enqueueJob in a single transaction.

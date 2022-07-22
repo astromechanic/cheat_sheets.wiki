@@ -75,6 +75,7 @@ public class SomeClass implements Schedulable {
 }
 
 ```
+SchedulableContext returns a CronTrigger
 
 ## Limits
 

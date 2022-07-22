@@ -65,6 +65,16 @@ A queueable job can have only one child. But there is no limit to the depth of c
 
 You can't chain jobs in unit tests.
 
+## Schedule Apex Jobs
+
+```
+public class SomeClass implements Schedulable {
+    public void execute(SchedulableContext ctx) {
+        // awesome code here
+    }
+}
+
+```
 
 ## Limits
 

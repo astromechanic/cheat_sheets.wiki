@@ -84,5 +84,22 @@ Note: scheduled apex job runs at SYNCHRONOUS governor limits!
 ## Limits
 
 50 jobs to the queue with System.enqueueJob in a single transaction.
-100 scheduled Apex jobs at one time
+100 scheduled Apex jobs at one time.
+100 batch jobs in an apex flex queue.
+
+## Monitor async Apex
+Setup -> Jobs -> Apex Jobs
+Setup -> Jobs -> Apex Flex Queue (Future apex is not part of flex queue)
+
+SOQL Query on AsyncApexJob:
+```
+AsyncApexJob jobInfo = [SELECT Status, NumberOfErrors FROM AsyncApexJob WHERE Id = :jobID];
+```
+
+SOQL Query for scheduled job runs on CronTrigger object:
+
+```
+
+CronTrigger ct = [SELECT TimesTriggered, NextFireTime FROM CronTrigger WHERE Id = :jobID];
+```
 

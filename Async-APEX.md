@@ -75,7 +75,9 @@ public class SomeClass implements Schedulable {
 }
 
 ```
-SchedulableContext returns a CronTrigger
+SchedulableContext returns a CronTrigger.
+How to start?
+`String id = System.schedule('any name of the job', CRON_EXP, new SomeClass());`
 
 ## Limits
 

@@ -79,5 +79,5 @@ public class SomeClass implements Schedulable {
 ## Limits
 
 50 jobs to the queue with System.enqueueJob in a single transaction.
-
+100 scheduled Apex jobs at one time
 

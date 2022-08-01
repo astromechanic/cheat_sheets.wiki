@@ -12,4 +12,4 @@ handleFactor(event) {
 ```
 
 Send data with new CustomEvent - use object in the second parameter
-`new CustomEvent('eventname', {detail: {some data object}})`
+```new CustomEvent('eventname', {detail: {some data object}})```

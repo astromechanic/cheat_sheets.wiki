@@ -27,3 +27,12 @@ xml config
         <target>lightning__FlowScreen</target>
 </targets>
 ```
+
+```
+<targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="cartId" type="String"  /> 
+        </targetConfig>
+    
+</targetConfigs>
+```

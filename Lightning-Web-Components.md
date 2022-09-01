@@ -16,3 +16,14 @@ Send data with new CustomEvent - use object in the second parameter
 ```
 new CustomEvent('eventname', {detail: {some data object}, bubbles: true})
 ```
+
+xml config
+```
+<targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__FlowScreen</target>
+</targets>
+```

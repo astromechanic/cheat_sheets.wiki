@@ -36,3 +36,45 @@ xml config
     
 </targetConfigs>
 ```
+
+# Integrate visualforce page into LWC
+## Why: for example, integrate 3rd-party script into LWC
+LWC:
+```
+<template>
+    <iframe src={url} width="100%" title="Page title" style="border:none;" onload={adjustContent} class="my-class">
+</iframe>
+</template>
+```
+LWC js
+```
+import { LightningElement } from 'lwc';
+import basePath from "@salesforce/community/basePath";
+
+export default class MyClass extends LightningElement {
+  get url() {
+    const sitePrefix = basePath.replace(/\/s$/i, ""); 
+    return sitePrefix + "/vfpage";
+  } 
+
+  adjustContent() {
+    let iframe = this.template.querySelector('.my-class');
+    if (iframe !== undefined) {
+      iframe.height = iframe.contentDocument.body.scrollHeight + "px";
+    }
+  }
+}
+```
+
+Visualforce page (don't forget to make it available for Experience cloud sites:  <availableInTouch>true</availableInTouch>):
+vfpage.page
+```
+<apex:page showChat="false" showHeader="false" cache="false" contentType="text/html" label="My Visualforce Page">
+    your content here
+</apex:page>
+```
+
+
+
+
+

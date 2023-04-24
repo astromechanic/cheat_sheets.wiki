@@ -132,3 +132,13 @@ Use the class marked with @future(callout=true) annotation
 
 ## SOSL
 FIND {SFDC} IN ALL FIELDS RETURNING Account(Name), Contact(FirstName,LastName,Department)
+
+## Get picklist values
+```
+List<String> caseTypeValues = new List<String>();
+Schema.DescribeFieldResult fieldResult = Case.Type.getDescribe();
+List<Schema.PicklistEntry> ple = fieldResult.getPicklistValues();
+for( Schema.PicklistEntry pickListVal : ple){
+  caseTypeValues.add(pickListVal.getLabel());
+}
+```

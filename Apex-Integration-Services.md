@@ -82,3 +82,4 @@ private class MyUnitTest {
 
 ## Apex Web Services
 The base URL endpoint is: https://yourInstance.my.salesforce.com/services/apexrest/
+If the web service is a part of a package: https://instance.my.salesforce.com/services/apexrest/packageNamespace/MyMethod/

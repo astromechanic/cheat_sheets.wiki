@@ -1,12 +1,13 @@
+## REST Callouts
 To test REST callouts, implement HttpCalloutMock: 
 ```
 @IsTest
-global class AnimalLocatorMock implements HttpCalloutMock {
+global class MyTestMock implements HttpCalloutMock {
     
     // We can set different status codes in constructor
     private Integer statusCode;
 
-    public AnimalLocatorMock(Integer statusCode) {
+    public MyTestMock(Integer statusCode) {
          this.statusCode = statusCode;
     }
 
@@ -29,13 +30,52 @@ global class AnimalLocatorMock implements HttpCalloutMock {
 Test class:
 ```
 @IsTest
-private class AnimalLocatorTest {
+private class MyClassTest {
     @IsTest
-    static void testAnimalLocatorSuccess() {
-        Test.setMock(HttpCalloutMock.class, new AnimalLocatorMock(200)); 
-        String nameResult = AnimalLocator.getAnimalNameById(2);
+    static void testSuccess() {
+        Test.setMock(HttpCalloutMock.class, new MyTestMock(200)); 
+        String nameResult = MyClass.getNameById(2);
         System.assertEquals('bear', nameResult, 'Must be bear');
     }
 }
 ```
 
+## SOAP Callouts
+To test SOAP callouts, implement WebServiceMock.
+```
+@IsTest
+global class MyServiceMock implements WebServiceMock {
+    global void doInvoke(
+        Object stub,
+        Object request,
+        Map<String, Object> response,
+        String endpoint,
+        String soapAction,
+        String requestName,
+        String responseNS,
+        String responseName,
+        String responseType
+    ) {
+        // start - specify the response you want to send
+        MyService.doResponse response_x = new MyService.doResponse();
+        response_x.return_x = new String[]{'Park 1', 'Park 2', 'Park 3'};
+        // end
+        response.put('response_x', response_x); 
+    }
+}
+```
+Unit test:
+```
+@IsTest
+private class MyUnitTest {
+    
+    @IsTest static void testCountry() {
+        Test.setMock(WebServiceMock.class, new MyServiceMock());
+
+        String countryName = 'Germany';
+        String[] result = ParkLocator.country(countryName);
+
+        System.assertEquals(result[0], 'Park 1', 'Should be park 1');
+    }
+}
+```

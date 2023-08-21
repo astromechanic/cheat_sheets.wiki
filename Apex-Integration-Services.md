@@ -1,4 +1,4 @@
-To test REST callouts: 
+To test REST callouts, implement HttpCalloutMock: 
 ```
 @IsTest
 global class AnimalLocatorMock implements HttpCalloutMock {

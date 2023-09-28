@@ -227,3 +227,12 @@ and use it in the test class:
         System.assertEquals(200, response.getStatusCode());
     }
 ```
+
+Get map from a SOQL query: 
+```
+Map<ID, Contact> m = new Map<ID, Contact>([SELECT Id, LastName FROM Contact]);
+```
+Convert list to map: 
+```
+Map<Id,OBJ_TYPE> mapFromList = new Map<Id,OBJ_TYPE>(List_object_variable);
+```

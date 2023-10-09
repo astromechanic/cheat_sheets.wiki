@@ -236,3 +236,16 @@ Convert list to map:
 ```
 Map<Id,OBJ_TYPE> mapFromList = new Map<Id,OBJ_TYPE>(List_object_variable);
 ```
+
+Get picklist values and labels:
+```
+public static Map<String, String> getPicklistFieldValues() {
+    Map<String, String> options = new Map<String, String>();
+    Schema.DescribeFieldResult fr = ObjectName.FieldName.getDescribe();
+    List<Schema.PicklistEntry> plValues = fr.getPicklistValues();
+    for (Schema.PicklistEntry p : plValues) {
+        options.put(p.getValue(), p.getLabel());
+    }
+    return options;
+}
+```

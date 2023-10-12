@@ -1,5 +1,9 @@
 Useful commands
 
+Retrieve metadata
+sf project retrieve start --metadata ApexClass:MyApexClass
+
+
 ```
 sfdx force:auth:web:login -r https://login.salesforce.com
 ```

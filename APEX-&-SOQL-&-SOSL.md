@@ -1,3 +1,10 @@
+Find out child relationship name:
+```
+for (ChildRelationship relation : SObjectType.ObjectName.getChildRelationships())
+    System.debug(relation.getRelationshipName());
+```
+
+
 Inline SOQL: Insert an account using anonymous Apex: 
 ```
 

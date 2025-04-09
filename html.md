@@ -71,7 +71,45 @@ Focus
 * UseCSS properties [outline-color] and [outline-offset] to make the difference between visited and unvisited more readable. 
 * Hover state should be good visible (color + bold)
 
-## Useful tools and resources
+## Link text
+An accessible link text is a text that makes sense without any context. A link text should explain clearly what information the reader will get by clicking on that link.
+Why: 
+* users zoom in. 
+* Google Search prefers descriptive links.
+Good: Find out more about the HTML language.
+Bad: Click here
+
+## Heading levels
+What if I don't know what should go as h1? 
+As the front page of a newspaper, it makes sense to use the logo as the main heading. 
+
+## Visual focus
+Whatever you do, do not remove the focus.
+This CSS line is ruining the accessibility for a lot of people: 
+`outline: 0;`
+or: 
+`overflow: hidden;`
+
+The easiest way to handle visual focus is to leave it for the browser to handle. This has many benefits:
+
+* Users that rely on the visual focus, recognize it easily.
+* You don't have to code anything.
+* Users don't get any surprises.
+
+# Useful tools and resources
 Current standard - WCAG 2.1 
 Accessibility Insights for Web - Chrome extension (https://www.youtube.com/watch?v=XVvBJoEe4Is)
 Contrast ratio: https://www.siegemedia.com/contrast-ratio#
+
+# CSS hints
+Class for screen readers only: 
+```
+.sr-only {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+```
